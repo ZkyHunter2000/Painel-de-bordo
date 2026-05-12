@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+int main() {
+    float velocidade;
+    float distancia_ida;
+    float preco_gasolina;
+    float consumo_base;
+    
+    float distancia_total;
+    float consumo;
+    float tempo_ida;
+    float litros;
+    float custo;
+
+    printf("Digite a velocidade media (km/h): ");
+    scanf("%f", &velocidade);
+
+    printf("Digite a distancia da ida (km): ");
+    scanf("%f", &distancia_ida);
+
+    printf("Digite o preco da gasolina (R$): ");
+    scanf("%f", &preco_gasolina);
+
+    printf("Digite o consumo do carro a 100 km/h (km/l): ");
+    scanf("%f", &consumo_base);
+
+    // ida + volta
+    distancia_total = distancia_ida * 2;
+
+    // tempo da ida
+    tempo_ida = distancia_ida / velocidade;
+
+    // consumo ajustado (regra do professor)
+    consumo = consumo_base - ((velocidade - 100) / 10);
+
+    if (consumo <= 0) {
+        printf("\nValores invalidos para calculo.\n");
+    } else {
+
+        litros = distancia_total / consumo;
+        custo = litros * preco_gasolina;
+
+        printf("\n--- RESULTADO ---\n");
+        printf("Velocidade: %.2f km/h\n", velocidade);
+        printf("Distancia ida: %.2f km\n", distancia_ida);
+        printf("Distancia total: %.2f km\n", distancia_total);
+
+        printf("Tempo para chegar (ida): %.2f horas\n", tempo_ida);
+
+        printf("Consumo medio: %.2f km/l\n", consumo);
+        printf("Litros gastos: %.2f\n", litros);
+
+        printf("Custo total: R$ %.2f\n", custo);
+    }
+
+    return 0;
+}
